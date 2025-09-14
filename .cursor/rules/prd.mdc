@@ -1,0 +1,241 @@
+---
+description:
+globs:
+alwaysApply: true
+---
+
+
+
+# 🎙️ Product Requirements Document (PRD)
+
+## 📌 Project Title: Local Voice Dictation Tool
+
+## 👤 Target Audience
+
+-   Developers and knowledge workers who want to speed up their typing workflow
+-   Users who prefer speaking over typing for quick text input
+-   People working in Cursor, browsers, documents, or any text-based applications
+-   Users who want a simple, privacy-focused voice-to-text solution 
+
+----------
+
+## Objective
+
+Create a local Python script that captures voice input via global hotkeys, transcribes speech using OpenAI's transcription API, and automatically pastes the result wherever the user's cursor is currently positioned. 
+
+----------
+
+## 🧩 Core Features
+
+### 1. Global Hotkey Detection
+
+-   Listen for Ctrl+Alt keypress globally (works even when script isn't focused)
+-   Recording starts when both keys are pressed down
+-   The logic should detect when two keys are pressed down and wait patiently until they are released (key-up event)
+-   Handle edge cases like rapid key presses or interruptions
+
+### 2. Audio Recording
+
+-   Capture microphone input in real-time using system default microphone
+-   Save temporary audio file in common format (WAV recommended)
+-   Automatic cleanup of temporary files after processing
+-   Handle microphone permissions and availability gracefully
+
+### 3. Speech Transcription
+
+-   Send recorded audio to OpenAI Transcription API
+-   Use optimal API settings for speed and accuracy
+-   Handle API errors, network issues, and rate limits
+
+### 4. Automatic Text Insertion
+
+-   Copy transcribed text to system clipboard
+-   Automatically trigger Ctrl+V to paste at current cursor position
+-   Work universally across all applications (Cursor, browsers, documents, etc.)
+-   If unable to paste, thats okay -> we will go to the "Transcription Persistance"
+
+### 5. Recording Persistence
+
+-   Save all transcriptions to local JSON file
+-   Include timestamp & transcription
+-   Provides backup in case clipboard/paste fails
+-   Enables reviewing past transcriptions and debugging issues
+
+### 6. Temp file
+-   Have a temp file where the .wav file is stored only for the purpose of transcribing
+-   Once its done, and it was successfull the file can be deleted
+
+### 7. User Feedback
+
+-   Clear console output showing recording status
+-   Error handling with user-friendly messages
+-   Processing indicators while waiting for transcription
+-   Success confirmation when text is pasted
+
+----------
+
+## Tech Stack
+
+keyboard==0.13.5
+sounddevice==0.4.7
+scipy==1.11.4
+openai==1.51.2
+pyperclip==1.8.2
+pyautogui==0.9.54
+python-dotenv==1.0.0 
+
+----------
+
+## File Structure
+
+```
+voice_dictation/
+├── start.py       # Main script
+├── requirements.txt          # Python dependencies
+├── config.py                 # Configuration settings
+├── recordings.json           # Recording history and backup
+├── temp/                     # Temporary audio files
+
+```
+
+----------
+
+## Dependencies
+
+Install via pip:
+
+```bash
+pip install keyboard sounddevice scipy openai pyperclip pyautogui python-dotenv
+
+```
+## Configuration Options
+
+```python
+# config.py
+RECORDING_SETTINGS = {
+    'sample_rate': 44100,
+    'channels': 1,
+    'dtype': 'float64'
+}
+
+# OpenAI API settings
+API_SETTINGS = {
+    'model': 'gpt-4o-mini-transcribe',  # you can try wisper-1
+    'response_format': 'text',
+    'prompt': "The following is a transcript of a person talking, you can remove and duplicated words and any fillers words. If its a longer transcript put new lines (paragraphs for better readability)."
+}
+
+HOTKEY = 'ctrl+alt'
+TEMP_FILE_PREFIX = 'voice_recording_'
+
+# Custom vocabulary for better recognition
+CUSTOM_VOCABULARY = {
+    # Technical tools and platforms
+    'n8n': ['n8n', 'n 8 n', 'n eight n', 'nateon', 'AN10', 'N810', 'N8N', 'A10'],
+    'Retell': ['Retell', 'retell', 're-tell', 'retail', 'retale', 're tell'],
+}
+
+VOCABULARY_HINT = ', '.join(CUSTOM_VOCABULARY.keys())
+
+# File settings
+TEMP_FILE_PREFIX = 'voice_recording_'
+RECORDINGS_FILE = 'recordings.json'
+TEMP_DIR = 'temp'
+
+# Audio settings
+AUDIO_FORMAT = 'wav'
+MIN_RECORDING_SECONDS = 1.0  # Minimum recording length to process 
+```
+
+----------
+
+## Start file (main)
+
+```python
+import os
+import json
+import time
+import threading
+import wave
+from datetime import datetime
+from typing import Optional
+
+import keyboard
+import sounddevice as sd
+import wave
+import numpy as np
+import pyperclip
+import pyautogui
+from openai import OpenAI
+from dotenv import load_dotenv
+
+import config
+
+# Load environment variables
+load_dotenv()
+
+# example vocab handling
+
+def _apply_vocabulary_corrections(self, text: str) -> str:
+        """Apply custom vocabulary corrections to improve transcription accuracy."""
+        corrected_text = text
+
+# example saving audio
+ def _save_wav_file(self, filename: str, audio_data, sample_rate: int, channels: int):
+        """Save audio data to WAV file using built-in wave module (lightweight)."""
+        try:
+            # Convert float64 audio data to int16 for WAV format
+            audio_int16 = (audio_data * 32767).astype(np.int16)
+
+```
+
+----------
+
+## Usage Flow
+
+1.  Run script: `python start.py`
+2.  Position cursor in desired text field
+3.  Press and hold Ctrl+Alt to start recording (hear beep/see console message)
+4.  Speak your text clearly while holding keys
+5.  Release Ctrl+Alt to stop recording and process
+6.  Wait for transcription (1-3 seconds typically)
+7.  Text automatically appears at cursor position
+8.  Review recording history in recordings.json if needed
+Note: if recording is less than 1 second, it should not be sent via API
+
+----------
+
+## Error Handling
+
+-   **No microphone detected**: Graceful error with setup instructions
+-   **API key missing**: Clear error message with setup guide
+-   **Network issues**: Retry logic with user notification
+-   **Audio recording fails**: Fallback options and troubleshooting
+
+----------
+
+## Rules
+-   Don't create a README.md file
+-   There will be a .env file pre-made for you already, so just assume that's already created and that it contains something like:
+    ```
+    OPENAI_API_KEY=sk-proj-
+    MAX_RECORDING_MINUTES=5
+    ```
+-   Use gpt-4o-mini-transcribe as its cheapest and stil works well with the above text prompt
+
+----------
+
+# Tasks
+
+-   [ ] Set up Python environment and dependencies
+-   [ ] Implement global hotkey detection (Ctrl+Alt)
+-   [ ] Add microphone recording functionality
+-   [ ] Integrate OpenAI Whisper API calls
+-   [ ] Implement clipboard and auto-paste functionality
+-   [ ] Add error handling and user feedback
+-   [ ] Test across different applications
+-   [ ] Add configuration options
+
+Critical Rules: Once a task is completed mark it with ✅
+
+----------

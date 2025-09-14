@@ -1,0 +1,70 @@
+[
+  {
+    "timestamp": "2025-09-14T12:06:39.424925",
+    "transcription": "Ahoj, toto je test, jestli funguje můj voice-to-text lokální program, který jsem nastavil přes OpenAI API. A mělo by to dělat to, že já můžu takhle mluvit a bude se to zapisovat do textového pole.\n"
+  },
+  {
+    "timestamp": "2025-09-14T12:10:31.217587",
+    "transcription": "Ahoj, toto je test.\n"
+  },
+  {
+    "timestamp": "2025-09-14T12:10:51.077632",
+    "transcription": "The following is a transcript of a person talking, you can remove any duplicated words and any fillers words. If it's a longer transcript put new lines (paragraphs for better readability).\n\nNote: The following technical terms may appear: n8n, Retell\n"
+  },
+  {
+    "timestamp": "2025-09-14T12:12:57.024324",
+    "transcription": "Ahoj, toto je test, zdali funguje tohle cool voice to text nahrávání a jestli podle toho můžu psát programy v kurzoru. Díky, měj se, babička šla s řepou do pole a potkala Jarmark na kolech, přidala se a celé to tam řídila, prodala otroky do otroství a dala jim zeleninu na cestu.\n"
+  },
+  {
+    "timestamp": "2025-09-14T12:13:43.095601",
+    "transcription": "Hello, what is going on?\n"
+  },
+  {
+    "timestamp": "2025-09-14T12:14:08.419231",
+    "transcription": "Hello, what is going on?\n"
+  },
+  {
+    "timestamp": "2025-09-14T12:14:09.536770",
+    "transcription": "Hello, what is going on?\n"
+  },
+  {
+    "timestamp": "2025-09-14T12:14:14.905705",
+    "transcription": "Hello, how do you feel?\n"
+  },
+  {
+    "timestamp": "2025-09-14T12:14:14.938791",
+    "transcription": "Hello, how do you feel?\n"
+  },
+  {
+    "timestamp": "2025-09-14T12:14:51.420457",
+    "transcription": "The following technical terms may appear: n8n, Retell\n"
+  },
+  {
+    "timestamp": "2025-09-14T12:16:07.072388",
+    "transcription": "Hello, what is going on?\n"
+  },
+  {
+    "timestamp": "2025-09-14T12:16:55.133002",
+    "transcription": "Hello, what is going on?\n"
+  },
+  {
+    "timestamp": "2025-09-14T12:18:29.051168",
+    "transcription": "Hello, what is going on?\n"
+  },
+  {
+    "timestamp": "2025-09-14T12:24:00.198595",
+    "transcription": "This is just a test, if it works.\n"
+  },
+  {
+    "timestamp": "2025-09-14T12:25:59.550514",
+    "transcription": "Test if this works\n"
+  },
+  {
+    "timestamp": "2025-09-14T12:28:03.536912",
+    "transcription": "Hello, this is a test, if it works.\n"
+  },
+  {
+    "timestamp": "2025-09-14T12:31:21.971121",
+    "transcription": "This is a test, if this works, if yes, then we finished.\n"
+  }
+]
